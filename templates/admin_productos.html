@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+<!-- ============================= -->
+<!-- HEADER -->
+<!-- ============================= -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+    
+    <div>
+        <h3 class="fw-bold">Gestión de productos</h3>
+        <p class="text-muted mb-0">Administra los productos disponibles en la tienda</p>
+    </div>
+
+    <!-- BOTÓN NUEVO -->
+    <a href="/admin/nuevo_producto" class="btn btn-success">
+        <i class="bi bi-plus-circle"></i> Nuevo producto
+    </a>
+
+</div>
+
+<!-- ============================= -->
+<!-- TABLA -->
+<!-- ============================= -->
+<div class="card shadow-sm border-0">
+
+<div class="table-responsive">
+
+<table class="table table-hover align-middle mb-0 text-center">
+
+<thead class="table-light">
+<tr>
+<th>#</th>
+<th>Imagen</th>
+<th>Producto</th>
+<th>Precio</th>
+<th>Stock</th>
+<th>Acciones</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for p in productos %}
+
+<tr>
+
+<!-- ID -->
+<td class="fw-bold">#{{ p.id }}</td>
+
+<!-- IMAGEN -->
+<td>
+<img 
+src="{{ url_for('static', filename='img/' + p.imagen) }}" 
+width="60"
+class="rounded"
+>
+</td>
+
+<!-- NOMBRE -->
+<td class="fw-semibold">
+{{ p.nombre }}
+</td>
+
+<!-- PRECIO -->
+<td class="fw-bold text-success">
+S/ {{ p.precio }}
+</td>
+
+<!-- STOCK -->
+<td>
+
+{% if p.stock > 5 %}
+    <span class="badge bg-success">Stock alto ({{ p.stock }})</span>
+{% elif p.stock > 0 %}
+    <span class="badge bg-warning text-dark">Stock bajo ({{ p.stock }})</span>
+{% else %}
+    <span class="badge bg-danger">Sin stock</span>
+{% endif %}
+
+</td>
+
+<!-- ACCIONES -->
+<td>
+
+<a href="/admin/editar_producto/{{ p.id }}" 
+class="btn btn-outline-warning btn-sm">
+<i class="bi bi-pencil"></i>
+</a>
+
+<!-- FUTURO ELIMINAR -->
+<!--
+<a href="/admin/eliminar_producto/{{ p.id }}" 
+class="btn btn-outline-danger btn-sm"
+onclick="return confirm('¿Eliminar producto?')">
+<i class="bi bi-trash"></i>
+</a>
+-->
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

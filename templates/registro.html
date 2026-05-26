@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container">
+
+<div class="card shadow-sm register-card">
+
+<h4 class="register-title">Crear cuenta</h4>
+
+<form method="POST">
+
+<!-- ============================= -->
+<!-- NOMBRES -->
+<!-- ============================= -->
+
+<input 
+type="text" 
+name="nombres" 
+placeholder="Nombres" 
+class="form-control mb-3"
+required>
+
+<!-- ============================= -->
+<!-- APELLIDO PATERNO -->
+<!-- ============================= -->
+
+<input 
+type="text" 
+name="apellido_paterno" 
+placeholder="Apellido paterno" 
+class="form-control mb-3">
+
+<!-- ============================= -->
+<!-- APELLIDO MATERNO -->
+<!-- ============================= -->
+
+<input 
+type="text" 
+name="apellido_materno" 
+placeholder="Apellido materno" 
+class="form-control mb-3">
+
+<!-- ============================= -->
+<!-- CORREO -->
+<!-- ============================= -->
+
+<input 
+type="email" 
+name="correo" 
+placeholder="Correo electrónico" 
+class="form-control mb-3" 
+required>
+
+<!-- ============================= -->
+<!-- DIRECCIÓN -->
+<!-- ============================= -->
+
+<input 
+type="text" 
+name="direccion" 
+placeholder="Dirección" 
+class="form-control mb-3">
+
+<!-- ============================= -->
+<!-- PASSWORD -->
+<!-- ============================= -->
+
+<input 
+type="password" 
+name="password" 
+placeholder="Contraseña" 
+class="form-control mb-3" 
+required>
+
+<!-- ============================= -->
+<!-- BOTÓN -->
+<!-- ============================= -->
+
+<button class="btn btn-register w-100">
+Registrarse
+</button>
+
+</form>
+
+<!-- ============================= -->
+<!-- MENSAJE -->
+<!-- ============================= -->
+
+{% if mensaje %}
+
+<div class="alert alert-danger mt-3 text-center">
+{{ mensaje }}
+</div>
+
+{% endif %}
+
+<!-- ============================= -->
+<!-- LINK LOGIN -->
+<!-- ============================= -->
+
+<div class="text-center mt-3">
+¿Ya tienes cuenta? <a href="/login">Inicia sesión</a>
+</div>
+
+<!-- ============================= -->
+<!-- MENSAJE PRO (OPCIONAL) -->
+<!-- ============================= -->
+
+<div class="alert alert-info mt-4 text-center">
+💡 Luego podrás agregar tus datos de facturación (DNI o RUC) desde tu perfil.
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

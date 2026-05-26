@@ -1,0 +1,138 @@
+{% extends 'base.html' %}
+
+{% block title %}Mi perfil{% endblock %}
+
+{% block content %}
+
+<div class="container perfil-container">
+
+<div class="card shadow-sm perfil-card">
+
+<!-- ============================= -->
+
+<!-- HEADER PERFIL -->
+
+<!-- ============================= -->
+
+<div class="perfil-header mb-4">
+
+
+<i class="bi bi-person-circle perfil-icon"></i>
+
+<!-- Nombre dinámico -->
+<h4 class="mt-2">{{ usuario.nombre }}</h4>
+
+
+</div>
+
+<hr>
+
+<!-- ============================= -->
+
+<!-- DATOS BÁSICOS -->
+
+<!-- ============================= -->
+
+<div class="perfil-dato">
+    <div class="perfil-label">
+        <i class="bi bi-envelope"></i> Correo electrónico
+    </div>
+    <div class="perfil-valor">
+        {{ usuario.correo }}
+    </div>
+</div>
+
+<div class="perfil-dato">
+    <div class="perfil-label">
+        <i class="bi bi-geo-alt"></i> Dirección
+    </div>
+    <div class="perfil-valor">
+        {% if usuario.direccion %}
+            {{ usuario.direccion }}
+        {% else %}
+            <span class="text-muted">No registrada</span>
+        {% endif %}
+    </div>
+</div>
+
+<!-- ============================= -->
+
+<!-- 🆕 TIPO DE CLIENTE -->
+
+<!-- ============================= -->
+
+<div class="perfil-dato">
+    <div class="perfil-label">
+        <i class="bi bi-person-badge"></i> Tipo de cliente
+    </div>
+    <div class="perfil-valor">
+
+
+    {% if usuario.tipo_cliente == 'empresa' %}
+        <span class="badge bg-dark">Empresa</span>
+    {% else %}
+        <span class="badge bg-secondary">Persona</span>
+    {% endif %}
+
+</div>
+
+
+</div>
+
+<!-- ============================= -->
+
+<!-- 🆕 DNI / RUC -->
+
+<!-- ============================= -->
+
+{% if usuario.tipo_cliente == 'empresa' %}
+
+<div class="perfil-dato">
+    <div class="perfil-label">
+        <i class="bi bi-building"></i> RUC
+    </div>
+    <div class="perfil-valor">
+        {{ usuario.ruc or 'No registrado' }}
+    </div>
+</div>
+
+{% else %}
+
+<div class="perfil-dato">
+    <div class="perfil-label">
+        <i class="bi bi-person-vcard"></i> DNI
+    </div>
+    <div class="perfil-valor">
+        {{ usuario.dni or 'No registrado' }}
+    </div>
+</div>
+
+{% endif %}
+
+<hr>
+
+<!-- ============================= -->
+
+<!-- BOTONES -->
+
+<!-- ============================= -->
+
+<div class="d-grid gap-2 mt-3">
+
+
+<a href="/editar_perfil" class="btn btn-outline-dark">
+    <i class="bi bi-pencil-square"></i> Editar perfil
+</a>
+
+<a href="/mis_pedidos" class="btn btn-sulpaa">
+    <i class="bi bi-box-seam"></i> Ver pedidos
+</a>
+
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

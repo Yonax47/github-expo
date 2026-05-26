@@ -1,0 +1,206 @@
+{% extends 'base.html' %}
+
+{% block title %}Mis pedidos{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+<!-- ============================= -->
+<!-- TÍTULO -->
+<!-- ============================= -->
+
+<h2 class="mb-4 fw-bold">
+<i class="bi bi-bag-check"></i> Mis pedidos
+</h2>
+
+<!-- ============================= -->
+<!-- ALERTA DE COMPRA EXITOSA -->
+<!-- ============================= -->
+
+{% if request.args.get('ok') %}
+<div class="alert alert-success text-center">
+    Compra realizada correctamente
+</div>
+{% endif %}
+
+<!-- ============================= -->
+<!-- VALIDAR SI HAY PEDIDOS -->
+<!-- ============================= -->
+
+{% if pedidos %}
+
+<!-- ============================= -->
+<!-- RECORRER PEDIDOS -->
+<!-- ============================= -->
+
+{% for p in pedidos %}
+
+<div class="card mb-4 shadow-sm border-0 pedido-card">
+
+<div class="card-body">
+
+<!-- ============================= -->
+<!-- HEADER DEL PEDIDO -->
+<!-- ============================= -->
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+
+<h5 class="fw-bold mb-0">
+Pedido #{{ loop.index }}
+</h5>
+
+<span class="text-muted small">
+{{ p.fecha }}
+</span>
+
+</div>
+
+<hr>
+
+<!-- ============================= -->
+<!-- ESTADO DEL PEDIDO Y PAGO -->
+<!-- ============================= -->
+
+<div class="row mb-3">
+
+<div class="col-md-4">
+<small class="text-muted">Estado</small><br>
+<strong class="
+{% if p.estado == 'Pendiente' %}text-warning
+{% elif p.estado == 'En camino' %}text-primary
+{% elif p.estado == 'Entregado' %}text-success
+{% endif %}
+">
+{{ p.estado }}
+</strong>
+</div>
+
+<div class="col-md-4">
+<small class="text-muted">Pago</small><br>
+<strong class="
+{% if p.pago == 'Pagado' %}text-success
+{% else %}text-danger
+{% endif %}
+">
+{{ p.pago }}
+</strong>
+</div>
+
+<div class="col-md-4">
+<small class="text-muted">Método</small><br>
+<span>{{ p.metodo_pago }}</span>
+</div>
+
+</div>
+
+<!-- ============================= -->
+<!-- COMPROBANTE -->
+<!-- ============================= -->
+
+<div class="mb-3">
+
+<small class="text-muted">Comprobante</small><br>
+
+{% if p.tipo_cliente == 'empresa' %}
+
+<span class="badge bg-dark">Factura</span>
+
+<p class="mb-0 mt-1">
+<strong>RUC:</strong> {{ p.ruc }}
+</p>
+
+{% else %}
+
+<span class="badge bg-secondary">Boleta</span>
+
+<p class="mb-0 mt-1">
+<strong>DNI:</strong> {{ p.dni }}
+</p>
+
+{% endif %}
+
+</div>
+
+<!-- ============================= -->
+<!-- ENTREGA -->
+<!-- ============================= -->
+
+<div class="mb-3">
+
+<small class="text-muted">Entrega</small>
+
+{% if p.tipo_entrega == 'delivery' %}
+
+<!-- DELIVERY -->
+
+<p class="mb-1">
+<i class="bi bi-geo-alt"></i> {{ p.direccion }}
+</p>
+
+<p class="text-primary small mb-0">
+<i class="bi bi-truck"></i> Entrega estimada: Mañana 2:00 PM - 6:00 PM
+</p>
+
+{% else %}
+
+<!-- RECOJO EN TIENDA -->
+
+<p class="mb-1">
+<i class="bi bi-shop"></i> Recojo en tienda
+</p>
+
+<!-- 🆕 DIRECCIÓN DE LA TIENDA -->
+<p class="mb-1">
+<i class="bi bi-geo-alt"></i> Julio Sumar 156 12456, El Tambo, Perú
+</p>
+
+<p class="text-success small mb-0">
+<i class="bi bi-clock"></i> Horario: 9:00 AM - 6:00 PM
+</p>
+
+{% endif %}
+
+</div>
+
+<!-- ============================= -->
+<!-- TOTAL -->
+<!-- ============================= -->
+
+<div class="d-flex justify-content-between align-items-center">
+
+<span class="text-muted">Total</span>
+
+<span class="fw-bold text-success fs-5">
+S/ {{ p.total }}
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+{% else %}
+
+<!-- ============================= -->
+<!-- SIN PEDIDOS -->
+<!-- ============================= -->
+
+<div class="text-center mt-5">
+
+<h5 class="text-muted">No tienes pedidos aún</h5>
+
+<a href="/tienda" class="btn btn-success mt-3">
+Ir a la tienda
+</a>
+
+</div>
+
+{% endif %}
+
+</div>
+
+{% endblock %}

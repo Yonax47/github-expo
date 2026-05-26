@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+
+{% block title %}Editar perfil{% endblock %}
+
+{% block content %}
+
+<div class="container perfil-container">
+
+<div class="card shadow-sm perfil-card">
+
+<!-- ============================= -->
+
+<!-- HEADER -->
+
+<!-- ============================= -->
+
+<div class="text-center mb-4">
+    <i class="bi bi-person-gear perfil-icon"></i>
+    <h4 class="mt-2">Editar perfil</h4>
+</div>
+
+<hr>
+
+<!--  BOTÓN FACTURACIÓN -->
+
+<div class="text-end mb-3">
+    <a href="/datos_facturacion" class="btn btn-outline-primary">
+        <i class="bi bi-receipt"></i> Datos de facturación
+    </a>
+</div>
+
+<form method="POST">
+
+<!-- ========================= -->
+
+<!-- NOMBRES -->
+
+<!-- ========================= -->
+
+<div class="mb-3">
+    <label class="form-label">Nombres</label>
+    <input 
+    type="text" 
+    name="nombres"
+    class="form-control" 
+    value="{{ usuario.nombres or '' }}"
+    required>
+</div>
+
+<!-- ========================= -->
+
+<!-- APELLIDO PATERNO -->
+
+<!-- ========================= -->
+
+<div class="mb-3">
+    <label class="form-label">Apellido paterno</label>
+    <input 
+    type="text" 
+    name="apellido_paterno"
+    class="form-control" 
+    value="{{ usuario.apellido_paterno or '' }}">
+</div>
+
+<!-- ========================= -->
+
+<!-- APELLIDO MATERNO -->
+
+<!-- ========================= -->
+
+<div class="mb-3">
+    <label class="form-label">Apellido materno</label>
+    <input 
+    type="text" 
+    name="apellido_materno"
+    class="form-control" 
+    value="{{ usuario.apellido_materno or '' }}">
+</div>
+
+<!-- ========================= -->
+
+<!-- CORREO -->
+
+<!-- ========================= -->
+
+<div class="mb-3">
+    <label class="form-label">Correo electrónico</label>
+    <input 
+    type="email" 
+    name="correo" 
+    class="form-control" 
+    value="{{ usuario.correo }}" 
+    required>
+</div>
+
+<!-- ========================= -->
+
+<!-- DIRECCIÓN -->
+
+<!-- ========================= -->
+
+<div class="mb-4">
+    <label class="form-label">Dirección</label>
+    <input 
+    type="text" 
+    name="direccion" 
+    class="form-control" 
+    value="{{ usuario.direccion }}">
+</div>
+
+<!-- ========================= -->
+
+<!-- BOTONES -->
+
+<!-- ========================= -->
+
+<div class="d-flex justify-content-between">
+
+<a href="/perfil" class="btn btn-outline-secondary">
+    Volver
+</a>
+
+<button class="btn btn-sulpaa">
+    Guardar cambios
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+{% endblock %}

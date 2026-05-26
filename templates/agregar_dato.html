@@ -1,0 +1,136 @@
+{% extends 'base.html' %}
+
+{% block title %}Agregar dato{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+<div class="card p-4 shadow-sm">
+
+<h4 class="mb-4">Nuevo dato de facturación</h4>
+
+<form method="POST">
+
+<!-- TIPO -->
+<div class="mb-3">
+<label>Tipo</label>
+<select name="tipo" id="tipo" class="form-control" onchange="cambiarTipo()">
+    <option value="persona">Persona</option>
+    <option value="empresa">Empresa</option>
+</select>
+</div>
+
+<!-- DNI -->
+<div id="campo-dni" class="mb-3">
+<label>DNI</label>
+<input type="text" name="dni" id="dni" class="form-control" maxlength="8">
+<button type="button" onclick="consultarDNI()" class="btn btn-primary btn-sm mt-2">
+Consultar DNI
+</button>
+</div>
+
+<!-- RUC -->
+<div id="campo-ruc" class="mb-3" style="display:none;">
+<label>RUC</label>
+<input type="text" name="ruc" id="ruc" class="form-control" maxlength="11">
+<button type="button" onclick="consultarRUC()" class="btn btn-dark btn-sm mt-2">
+Consultar RUC
+</button>
+</div>
+
+<!-- NOMBRES -->
+<div class="mb-3">
+<label>Nombres / Razón social</label>
+<input type="text" name="nombres" id="nombres" class="form-control">
+</div>
+
+<!-- APELLIDOS -->
+<div id="apellidos">
+<div class="mb-3">
+<label>Apellido paterno</label>
+<input type="text" name="apellido_paterno" class="form-control">
+</div>
+
+<div class="mb-3">
+<label>Apellido materno</label>
+<input type="text" name="apellido_materno" class="form-control">
+</div>
+</div>
+
+<!-- DIRECCIÓN -->
+<div class="mb-3">
+<label>Dirección</label>
+<input type="text" name="direccion" id="direccion" class="form-control">
+</div>
+
+<button class="btn btn-success w-100">
+Guardar
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+<script>
+
+function cambiarTipo(){
+
+    let tipo = document.getElementById("tipo").value;
+
+    document.getElementById("campo-dni").style.display = "none";
+    document.getElementById("campo-ruc").style.display = "none";
+    document.getElementById("apellidos").style.display = "none";
+
+    if(tipo === "persona"){
+        document.getElementById("campo-dni").style.display = "block";
+        document.getElementById("apellidos").style.display = "block";
+    }
+
+    if(tipo === "empresa"){
+        document.getElementById("campo-ruc").style.display = "block";
+    }
+}
+
+function consultarDNI(){
+
+    let dni = document.getElementById("dni").value;
+
+    if(dni.length != 8){
+        alert("DNI inválido");
+        return;
+    }
+
+    fetch(`https://dniruc.apisperu.com/api/v1/dni/${dni}?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6ImkyNTEyNjA5QGNvbnRpbmVudGFsLmVkdS5wZSJ9.8r02uAbVIfdqI_0rrtQ390o9E4aLdPifRg1qG_5T4aQ`)
+    .then(res => res.json())
+    .then(data => {
+        document.querySelector("input[name='nombres']").value = data.nombres;
+        document.querySelector("input[name='apellido_paterno']").value = data.apellidoPaterno;
+        document.querySelector("input[name='apellido_materno']").value = data.apellidoMaterno;
+    });
+
+}
+
+function consultarRUC(){
+
+    let ruc = document.getElementById("ruc").value;
+
+    if(ruc.length != 11){
+        alert("RUC inválido");
+        return;
+    }
+
+    fetch(`https://dniruc.apisperu.com/api/v1/ruc/${ruc}?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6ImkyNTEyNjA5QGNvbnRpbmVudGFsLmVkdS5wZSJ9.8r02uAbVIfdqI_0rrtQ390o9E4aLdPifRg1qG_5T4aQ`)
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("nombres").value = data.razonSocial;
+        document.getElementById("direccion").value = data.direccion;
+    });
+
+}
+
+</script>
+
+{% endblock %}

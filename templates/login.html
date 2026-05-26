@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+
+/* ============================= */
+/* FONDO */
+/* ============================= */
+body {
+    background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+}
+
+/* ============================= */
+/* TARJETA LOGIN */
+/* ============================= */
+.login-card {
+    max-width: 400px;
+    margin: auto;
+    margin-top: 80px;
+    padding: 35px;
+    border-radius: 16px;
+    background: white;
+}
+
+/* ============================= */
+/* TITULO */
+/* ============================= */
+.login-title {
+    text-align: center;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+/* ============================= */
+/* INPUTS */
+/* ============================= */
+.form-control {
+    border-radius: 10px;
+    padding: 10px;
+}
+
+/* ============================= */
+/* BOTÓN */
+/* ============================= */
+.btn-login {
+    background: linear-gradient(90deg, #059669, #047857);
+    color: white;
+    border: none;
+    font-weight: 500;
+    border-radius: 10px;
+    padding: 10px;
+    transition: all 0.2s ease;
+}
+
+.btn-login:hover {
+    opacity: 0.9;
+}
+
+/* ============================= */
+/* MENSAJE ERROR */
+/* ============================= */
+.alert {
+    border-radius: 10px;
+}
+
+</style>
+
+<div class="container">
+
+<div class="card shadow-sm login-card">
+
+<h4 class="login-title">Iniciar sesión</h4>
+
+<form method="POST">
+
+<!-- CORREO -->
+<input 
+type="email" 
+name="correo" 
+placeholder="Correo electrónico" 
+class="form-control mb-3" 
+required
+>
+
+<!-- PASSWORD -->
+<input 
+type="password" 
+name="password" 
+placeholder="Contraseña" 
+class="form-control mb-3" 
+required
+>
+
+<!-- BOTÓN -->
+<button class="btn btn-login w-100">
+Ingresar
+</button>
+
+</form>
+
+<div class="text-center mt-3">
+¿No tienes cuenta? <a href="/registro">Regístrate</a>
+</div>
+
+<!-- MENSAJE -->
+{% if mensaje %}
+<div class="alert alert-danger mt-3 text-center">
+{{ mensaje }}
+</div>
+{% endif %}
+
+</div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,570 @@
+{% extends 'base.html' %}
+
+{% block title %}Checkout{% endblock %}
+
+{% block content %}
+
+<!-- ======================================== -->
+<!-- CHECKOUT PREMIUM -->
+<!-- ======================================== -->
+
+<section class="py-5">
+
+<div class="container">
+
+<div class="row justify-content-center">
+
+<div class="col-lg-8">
+
+<!-- CARD PRINCIPAL -->
+<div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+
+<!-- HEADER -->
+<div class="bg-success text-white p-4">
+
+<h2 class="fw-bold mb-1">
+<i class="bi bi-credit-card-2-front"></i>
+Finalizar compra
+</h2>
+
+<p class="mb-0 opacity-75">
+Completa los datos para procesar tu pedido.
+</p>
+
+</div>
+
+<!-- BODY -->
+<div class="p-4 p-lg-5">
+
+<form method="POST"
+action="/procesar_compra"
+onsubmit="return confirmarCompra()">
+
+<!-- ======================================== -->
+<!-- ENTREGA -->
+<!-- ======================================== -->
+
+<div class="mb-4">
+
+<h5 class="fw-bold mb-3">
+<i class="bi bi-truck"></i>
+Entrega
+</h5>
+
+<label class="form-label">
+Tipo de entrega
+</label>
+
+<select
+name="tipo_entrega"
+id="tipo_entrega"
+class="form-control"
+required>
+
+<option value="">
+Seleccione una opción
+</option>
+
+<option value="delivery">
+Delivery
+</option>
+
+<option value="recojo">
+Recojo en tienda
+</option>
+
+</select>
+
+</div>
+
+<!-- DIRECCIÓN -->
+<div id="campo-direccion" class="mb-4">
+
+<label class="form-label">
+Dirección
+</label>
+
+<input
+type="text"
+name="direccion"
+id="direccion"
+class="form-control"
+placeholder="Ej: Av. Siempre Viva 123"
+value="{{ usuario.direccion or '' }}">
+
+</div>
+
+<!-- DIRECCIÓN TIENDA -->
+<div
+id="direccion-tienda"
+class="alert alert-success rounded-4"
+style="display:none;">
+
+<i class="bi bi-geo-alt-fill"></i>
+
+<strong>
+Dirección de recojo:
+</strong>
+
+Julio Sumar 156, El Tambo - Perú
+
+</div>
+
+<!-- ======================================== -->
+<!-- MAPA -->
+<!-- ======================================== -->
+
+<div id="bloque-mapa" class="mb-4">
+
+<label class="form-label">
+Ubicación
+</label>
+
+<div id="mapa">
+
+<div>
+
+<i class="bi bi-geo-alt-fill fs-2"></i>
+
+<p class="mb-0 mt-2">
+Click para seleccionar ubicación
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<input type="hidden" name="latitud" id="latitud">
+<input type="hidden" name="longitud" id="longitud">
+
+<!-- ======================================== -->
+<!-- COMPROBANTE -->
+<!-- ======================================== -->
+
+<div class="mb-4">
+
+<h5 class="fw-bold mb-3">
+<i class="bi bi-receipt"></i>
+Comprobante
+</h5>
+
+<label class="form-label">
+Tipo de comprobante
+</label>
+
+<select
+name="tipo_cliente"
+id="tipo_cliente"
+class="form-control"
+required>
+
+<option value="persona"
+{% if persona %}selected{% endif %}>
+Boleta (DNI)
+</option>
+
+<option value="empresa"
+{% if empresa and not persona %}selected{% endif %}>
+Factura (RUC)
+</option>
+
+</select>
+
+</div>
+
+<!-- ======================================== -->
+<!-- DNI -->
+<!-- ======================================== -->
+
+<div id="campo-dni">
+
+<div class="row">
+
+<div class="col-md-4 mb-3">
+
+<label class="form-label">
+DNI
+</label>
+
+<input
+type="text"
+name="dni"
+id="dni"
+class="form-control"
+maxlength="8"
+pattern="[0-9]{8}"
+placeholder="12345678"
+value="{{ persona.dni if persona else '' }}">
+
+</div>
+
+<div class="col-md-8 mb-3">
+
+<label class="form-label">
+Nombre completo
+</label>
+
+<input
+type="text"
+id="nombre_dni"
+class="form-control"
+value="{% if persona %}{{ persona.nombres }} {{ persona.apellido_paterno }} {{ persona.apellido_materno }}{% endif %}"
+readonly>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ======================================== -->
+<!-- RUC -->
+<!-- ======================================== -->
+
+<div id="campo-ruc" style="display:none;">
+
+<div class="row">
+
+<div class="col-md-4 mb-3">
+
+<label class="form-label">
+RUC
+</label>
+
+<input
+type="text"
+name="ruc"
+id="ruc"
+class="form-control"
+maxlength="11"
+pattern="[0-9]{11}"
+placeholder="12345678901"
+value="{{ empresa.ruc if empresa else '' }}">
+
+</div>
+
+<div class="col-md-8 mb-3">
+
+<label class="form-label">
+Razón social
+</label>
+
+<input
+type="text"
+id="razon_social"
+class="form-control"
+value="{{ empresa.razon_social if empresa else '' }}"
+readonly>
+
+</div>
+
+</div>
+
+<div class="mb-3">
+
+<label class="form-label">
+Dirección fiscal
+</label>
+
+<input
+type="text"
+id="direccion_fiscal"
+class="form-control"
+value="{{ empresa.direccion if empresa else '' }}"
+readonly>
+
+</div>
+
+</div>
+
+<!-- ======================================== -->
+<!-- PAGO -->
+<!-- ======================================== -->
+
+<div class="mb-4 mt-4">
+
+<h5 class="fw-bold mb-3">
+<i class="bi bi-wallet2"></i>
+Método de pago
+</h5>
+
+<select
+name="metodo_pago"
+id="metodo_pago"
+class="form-control"
+required>
+
+<option value="">
+Seleccione una opción
+</option>
+
+<option value="efectivo">
+Efectivo
+</option>
+
+<option value="yape">
+Yape / Plin
+</option>
+
+<option value="tarjeta">
+Tarjeta
+</option>
+
+</select>
+
+</div>
+
+<!-- YAPE -->
+<div id="pago-yape" style="display:none;">
+
+<div class="row">
+
+<div class="col-md-6 mb-3">
+
+<label class="form-label">
+Número de celular
+</label>
+
+<input
+type="text"
+name="celular"
+class="form-control"
+pattern="[0-9]{9}">
+
+</div>
+
+<div class="col-md-6 mb-3">
+
+<label class="form-label">
+Código
+</label>
+
+<input
+type="text"
+name="codigo"
+class="form-control"
+pattern="[0-9]{6}">
+
+</div>
+
+</div>
+
+</div>
+
+<!-- TARJETA -->
+<div id="pago-tarjeta" style="display:none;">
+
+<div class="mb-3">
+
+<label class="form-label">
+Número de tarjeta
+</label>
+
+<input
+type="text"
+name="tarjeta"
+class="form-control"
+pattern="[0-9]{16}">
+
+</div>
+
+<div class="row">
+
+<div class="col-md-6 mb-3">
+
+<label class="form-label">
+Fecha
+</label>
+
+<input
+type="text"
+name="fecha_tarjeta"
+class="form-control"
+placeholder="MM/AA"
+pattern="[0-9]{2}/[0-9]{2}">
+
+</div>
+
+<div class="col-md-6 mb-3">
+
+<label class="form-label">
+CVV
+</label>
+
+<input
+type="text"
+name="cvv"
+class="form-control"
+pattern="[0-9]{3}">
+
+</div>
+
+</div>
+
+</div>
+
+<!-- BOTÓN -->
+<button class="btn btn-sulpaa w-100 py-3 mt-3">
+
+<i class="bi bi-check-circle"></i>
+Confirmar compra
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ======================================== -->
+<!-- SCRIPT -->
+<!-- ======================================== -->
+
+<script>
+
+// CONFIRMAR
+function confirmarCompra(){
+    return confirm("¿Deseas confirmar la compra?");
+}
+
+// REFERENCIAS
+const metodo = document.getElementById("metodo_pago");
+const yape = document.getElementById("pago-yape");
+const tarjeta = document.getElementById("pago-tarjeta");
+
+const tipoEntrega = document.getElementById("tipo_entrega");
+const campoDireccion = document.getElementById("campo-direccion");
+const direccionTienda = document.getElementById("direccion-tienda");
+const inputDireccion = document.getElementById("direccion");
+const bloqueMapa = document.getElementById("bloque-mapa");
+
+const tipoCliente = document.getElementById("tipo_cliente");
+const campoDni = document.getElementById("campo-dni");
+const campoRuc = document.getElementById("campo-ruc");
+
+const inputDni = document.getElementById("dni");
+const inputRuc = document.getElementById("ruc");
+
+// MÉTODO PAGO
+metodo.addEventListener("change", function(){
+
+    yape.style.display = "none";
+    tarjeta.style.display = "none";
+
+    if(this.value === "yape"){
+        yape.style.display = "block";
+    }
+
+    if(this.value === "tarjeta"){
+        tarjeta.style.display = "block";
+    }
+
+});
+
+// ENTREGA
+tipoEntrega.addEventListener("change", function(){
+
+    if(this.value === "recojo"){
+
+        campoDireccion.style.display = "none";
+        direccionTienda.style.display = "block";
+        bloqueMapa.style.display = "none";
+
+        inputDireccion.value =
+        "Julio Sumar 156, El Tambo - Perú";
+
+    }else{
+
+        campoDireccion.style.display = "block";
+        direccionTienda.style.display = "none";
+        bloqueMapa.style.display = "block";
+
+    }
+
+});
+
+// DNI / RUC
+function actualizarTipoCliente(){
+
+    if(tipoCliente.value === "empresa"){
+
+        campoDni.style.display = "none";
+        campoRuc.style.display = "block";
+
+    }else{
+
+        campoDni.style.display = "block";
+        campoRuc.style.display = "none";
+
+    }
+
+}
+
+tipoCliente.addEventListener(
+"change",
+actualizarTipoCliente
+);
+
+window.onload = actualizarTipoCliente;
+
+// AUTO DNI
+inputDni.addEventListener("blur", async function(){
+
+    if(this.value.length !== 8) return;
+
+    try{
+
+        const res = await fetch(`/api/dni/${this.value}`);
+        const data = await res.json();
+
+        console.log(data);
+
+        document.getElementById("nombre_dni").value =
+        `${data.nombres || ''} ${data.apellido_paterno || ''} ${data.apellido_materno || ''}`;
+
+    }catch(error){
+
+        console.log(error);
+
+    }
+
+});
+
+// AUTO RUC
+inputRuc.addEventListener("blur", async function(){
+
+    if(this.value.length !== 11) return;
+
+    try{
+
+        const res = await fetch(`/api/ruc/${this.value}`);
+        const data = await res.json();
+
+        if(data.razonSocial){
+
+            document.getElementById("razon_social").value =
+            data.razonSocial;
+
+            document.getElementById("direccion_fiscal").value =
+            data.direccion;
+
+        }
+
+    }catch{}
+
+});
+
+</script>
+
+{% endblock %}

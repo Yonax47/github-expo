@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+
+{% block title %}Datos de facturación{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+<h3 class="mb-4 fw-bold">
+<i class="bi bi-receipt"></i> Datos de facturación
+</h3>
+
+<a href="/agregar_dato" class="btn btn-success mb-3">
+<i class="bi bi-plus-circle"></i> Agregar nuevo
+</a>
+
+{% if datos %}
+
+<div class="row">
+
+{% for d in datos %}
+
+<div class="col-md-6">
+
+<div class="card mb-3 shadow-sm">
+
+<div class="card-body">
+
+<!-- ============================= -->
+<!-- TIPO -->
+<!-- ============================= -->
+<p>
+<strong>Tipo:</strong> {{ d.tipo }}
+</p>
+
+<!-- ============================= -->
+<!-- PERSONA -->
+<!-- ============================= -->
+{% if d.tipo == 'persona' %}
+
+<p>
+<strong>DNI:</strong> {{ d.dni }}
+</p>
+
+<p>
+{{ d.nombres }} {{ d.apellido_paterno }} {{ d.apellido_materno }}
+</p>
+
+{% endif %}
+
+<!-- ============================= -->
+<!-- EMPRESA -->
+<!-- ============================= -->
+{% if d.tipo == 'empresa' %}
+
+<p>
+<strong>RUC:</strong> {{ d.ruc }}
+</p>
+
+<p>
+<strong>Razón social:</strong> {{ d.razon_social }}
+</p>
+
+{% endif %}
+
+<!-- ============================= -->
+<!-- DIRECCIÓN -->
+<!-- ============================= -->
+<p class="text-muted">
+{{ d.direccion }}
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% else %}
+
+<div class="text-center mt-5">
+    <p class="text-muted">No tienes datos registrados</p>
+</div>
+
+{% endif %}
+
+</div>
+
+{% endblock %}

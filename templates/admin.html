@@ -1,0 +1,224 @@
+{% extends 'base.html' %}
+
+{% block title %}Panel{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+<!-- ============================= -->
+<!-- HEADER -->
+<!-- ============================= -->
+<div class="mb-4">
+    <h2 class="fw-bold">Panel administrativo</h2>
+    <p class="text-muted">Resumen general del sistema</p>
+</div>
+
+<!-- ============================= -->
+<!-- TARJETAS RESUMEN -->
+<!-- ============================= -->
+<div class="row g-4 mb-5">
+
+<!-- TOTAL VENTAS -->
+<div class="col-md-3">
+<div class="card shadow-sm border-0 p-3">
+<div class="d-flex justify-content-between align-items-center">
+<div>
+<p class="text-muted mb-1">Ventas</p>
+<h4 class="fw-bold text-success">S/ {{ ventas }}</h4>
+</div>
+<i class="bi bi-cash-stack fs-2 text-success"></i>
+</div>
+</div>
+</div>
+
+<!-- TOTAL PEDIDOS -->
+<div class="col-md-3">
+<div class="card shadow-sm border-0 p-3">
+<div class="d-flex justify-content-between align-items-center">
+<div>
+<p class="text-muted mb-1">Pedidos</p>
+<h4 class="fw-bold">{{ pedidos }}</h4>
+</div>
+<i class="bi bi-bag fs-2 text-primary"></i>
+</div>
+</div>
+</div>
+
+<!-- TOTAL CLIENTES -->
+<div class="col-md-3">
+<div class="card shadow-sm border-0 p-3">
+<div class="d-flex justify-content-between align-items-center">
+<div>
+<p class="text-muted mb-1">Clientes</p>
+<h4 class="fw-bold">{{ clientes }}</h4>
+</div>
+<i class="bi bi-people fs-2 text-dark"></i>
+</div>
+</div>
+</div>
+
+<!-- STOCK BAJO -->
+<div class="col-md-3">
+<div class="card shadow-sm border-0 p-3">
+<div class="d-flex justify-content-between align-items-center">
+<div>
+<p class="text-muted mb-1">Stock bajo</p>
+<h4 class="fw-bold text-danger">{{ stock_bajo }}</h4>
+</div>
+<i class="bi bi-exclamation-triangle fs-2 text-danger"></i>
+</div>
+</div>
+</div>
+
+</div>
+
+<!-- ============================= -->
+<!-- PRODUCTOS MÁS VENDIDOS -->
+<!-- ============================= -->
+<div class="card shadow-sm border-0 mb-5">
+
+<div class="card-body">
+
+<h5 class="fw-bold mb-3">Productos más vendidos</h5>
+
+<table class="table table-hover text-center">
+
+<thead class="table-light">
+<tr>
+<th>Producto</th>
+<th>Ventas</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% if productos_top %}
+    {% for p in productos_top %}
+    <tr>
+        <td>{{ p.nombre }}</td>
+        <td>{{ p.total_vendidos }}</td>
+    </tr>
+    {% endfor %}
+{% else %}
+    <tr>
+        <td colspan="2" class="text-muted">Sin datos aún</td>
+    </tr>
+{% endif %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<!-- ============================= -->
+<!-- FLUJO DE CAJA -->
+<!-- ============================= -->
+<div class="card shadow-sm border-0 mb-5">
+
+<div class="card-body">
+
+<h5 class="fw-bold mb-3">Flujo de caja</h5>
+
+<canvas id="graficoVentas" height="100"></canvas>
+
+</div>
+
+</div>
+
+<!-- ============================= -->
+<!-- ÚLTIMOS PEDIDOS -->
+<!-- ============================= -->
+<div class="card shadow-sm border-0">
+
+<div class="card-body">
+
+<h5 class="fw-bold mb-3">Últimos pedidos</h5>
+
+<table class="table table-hover text-center">
+
+<thead class="table-light">
+<tr>
+<th>Cliente</th>
+<th>Total</th>
+<th>Estado</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% if ultimos_pedidos %}
+    {% for p in ultimos_pedidos %}
+    <tr>
+        <td>{{ p.nombre }}</td>
+        <td>S/ {{ p.total }}</td>
+        <td>
+            <span class="badge 
+            {% if p.estado == 'Pendiente' %}bg-warning text-dark
+            {% elif p.estado == 'En camino' %}bg-primary
+            {% elif p.estado == 'Entregado' %}bg-success
+            {% endif %}
+            ">
+            {{ p.estado }}
+            </span>
+        </td>
+    </tr>
+    {% endfor %}
+{% else %}
+    <tr>
+        <td colspan="3" class="text-muted">Sin pedidos aún</td>
+    </tr>
+{% endif %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ============================= -->
+<!-- CHART.JS -->
+<!-- ============================= -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+// =============================
+// DATOS DESDE FLASK (CORREGIDO)
+// =============================
+const ventasData = JSON.parse('{{ ventas_por_dia | tojson | safe }}');
+
+// =============================
+// EXTRAER LABELS Y DATA
+// =============================
+const labels = ventasData.map(item => item.fecha);
+const data = ventasData.map(item => item.total);
+
+// =============================
+// CREAR GRÁFICO
+// =============================
+const ctx = document.getElementById('graficoVentas').getContext('2d');
+
+new Chart(ctx, {
+    type: 'line',
+    data: {
+        labels: labels,
+        datasets: [{
+            label: 'Ventas por día',
+            data: data,
+            tension: 0.4,
+            fill: true
+        }]
+    }
+});
+
+</script>
+
+{% endblock %}

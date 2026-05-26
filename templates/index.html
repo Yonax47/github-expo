@@ -1,0 +1,260 @@
+{% extends 'base.html' %}
+
+{% block title %}Inicio{% endblock %}
+
+{% block content %}
+
+<!-- ============================= -->
+<!-- HERO SECTION -->
+<!-- ============================= -->
+
+<section class="hero-section">
+
+<div class="container">
+
+<div class="row align-items-center gy-5">
+
+<!-- TEXTO -->
+<div class="col-lg-6">
+
+<div class="hero-mini-badge">
+<i class="bi bi-leaf-fill"></i>
+<span>Bebida natural y saludable</span>
+</div>
+
+<h1 class="hero-title mt-4">
+Kombucha Sulpaa
+</h1>
+
+<p class="hero-text">
+Descubre una experiencia refrescante elaborada con ingredientes
+naturales, fermentación artesanal y sabores únicos pensados
+para tu bienestar.
+</p>
+
+<div class="d-flex flex-wrap gap-3 mt-4">
+
+<a href="/tienda" class="btn btn-sulpaa btn-lg px-4">
+<i class="bi bi-bag"></i>
+Ver productos
+</a>
+
+<a href="#beneficios" class="btn btn-outline-light btn-lg px-4">
+Conocer más
+</a>
+
+</div>
+
+</div>
+
+<!-- IMAGEN -->
+<div class="col-lg-6 text-center">
+
+<img
+src="{{ url_for('static', filename='img/kombucha.png') }}"
+class="hero-img"
+>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ============================= -->
+<!-- BENEFICIOS -->
+<!-- ============================= -->
+
+<section id="beneficios" class="py-5 bg-white">
+
+<div class="container">
+
+<div class="text-center mb-5">
+
+<h2 class="section-title">
+¿Por qué elegir Sulpaa?
+</h2>
+
+<p class="section-text">
+Una alternativa moderna, saludable y refrescante.
+</p>
+
+</div>
+
+<div class="row g-4">
+
+<!-- ITEM -->
+<div class="col-md-4">
+
+<div class="beneficio-card h-100">
+
+<div class="beneficio-icon">
+<i class="bi bi-heart-pulse"></i>
+</div>
+
+<h5 class="fw-bold mt-4">
+Bienestar digestivo
+</h5>
+
+<p class="text-muted">
+Favorece el equilibrio intestinal gracias a sus
+propiedades probióticas naturales.
+</p>
+
+</div>
+
+</div>
+
+<!-- ITEM -->
+<div class="col-md-4">
+
+<div class="beneficio-card h-100">
+
+<div class="beneficio-icon">
+<i class="bi bi-flower1"></i>
+</div>
+
+<h5 class="fw-bold mt-4">
+Ingredientes naturales
+</h5>
+
+<p class="text-muted">
+Elaborado cuidadosamente con ingredientes seleccionados
+y fermentación artesanal.
+</p>
+
+</div>
+
+</div>
+
+<!-- ITEM -->
+<div class="col-md-4">
+
+<div class="beneficio-card h-100">
+
+<div class="beneficio-icon">
+<i class="bi bi-cup-straw"></i>
+</div>
+
+<h5 class="fw-bold mt-4">
+Sabor refrescante
+</h5>
+
+<p class="text-muted">
+Ideal para acompañar tus comidas o disfrutar
+durante cualquier momento del día.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ============================= -->
+<!-- PRODUCTOS -->
+<!-- ============================= -->
+
+<section class="py-5">
+
+<div class="container">
+
+<div class="text-center mb-5">
+
+<h2 class="section-title">
+Productos destacados
+</h2>
+
+<p class="section-text">
+Explora algunos de nuestros sabores más populares.
+</p>
+
+</div>
+
+<div class="row g-4">
+
+{% for p in productos %}
+
+<div class="col-lg-4 col-md-6">
+
+<div class="card-producto-premium h-100">
+
+<!-- IMAGEN -->
+<div class="producto-img-container">
+
+<img
+src="{{ url_for('static', filename='img/' + p.imagen) }}"
+class="producto-img"
+>
+
+</div>
+
+<!-- BODY -->
+<div class="p-4 d-flex flex-column h-100">
+
+<h5 class="fw-bold">
+{{ p.nombre }}
+</h5>
+
+<p class="text-muted small flex-grow-1">
+{{ p.descripcion }}
+</p>
+
+<div class="d-flex justify-content-between align-items-center mt-3">
+
+<h4 class="text-success fw-bold mb-0">
+S/ {{ p.precio }}
+</h4>
+
+<a href="/agregar/{{ p.id }}" class="btn btn-sulpaa">
+<i class="bi bi-cart-plus"></i>
+Agregar
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ============================= -->
+<!-- CTA FINAL -->
+<!-- ============================= -->
+
+<section class="cta-section">
+
+<div class="container text-center">
+
+<h2 class="fw-bold">
+Empieza una vida más saludable hoy
+</h2>
+
+<p class="mt-3 mb-4">
+Disfruta bebidas naturales con auténtico sabor artesanal.
+</p>
+
+<a href="/tienda" class="btn btn-light btn-lg px-5">
+Comprar ahora
+</a>
+
+</div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+<!-- ============================= -->
+<!-- TÍTULO -->
+<!-- ============================= -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h3 class="fw-bold">Gestión de pedidos</h3>
+        <p class="text-muted mb-0">Listado de pedidos realizados por clientes</p>
+    </div>
+</div>
+
+<!-- ============================= -->
+<!-- TABLA -->
+<!-- ============================= -->
+<div class="card shadow-sm border-0">
+
+<div class="table-responsive">
+
+<table class="table table-hover align-middle mb-0">
+
+<thead class="table-light">
+<tr>
+<th>#</th>
+<th>Cliente</th>
+<th>Total</th>
+<th>Entrega</th>
+<th>Método</th>
+<th>Pago</th>
+<th>Fecha</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for p in pedidos %}
+
+<tr>
+
+<!-- ID -->
+<td class="fw-bold">#{{ p.id }}</td>
+
+<!-- CLIENTE -->
+<td>
+    <i class="bi bi-person"></i>
+    {{ p.nombre }}
+</td>
+
+<!-- TOTAL -->
+<td class="fw-bold text-success">
+    S/ {{ p.total }}
+</td>
+
+<!-- ENTREGA -->
+<td>
+{% if p.tipo_entrega == 'delivery' %}
+    <span class="badge bg-primary">Delivery</span>
+{% else %}
+    <span class="badge bg-secondary">Recojo</span>
+{% endif %}
+</td>
+
+<!-- MÉTODO DE PAGO -->
+<td>
+    {{ p.metodo_pago }}
+</td>
+
+<!-- ESTADO PAGO -->
+<td>
+{% if p.pago == 'Pagado' %}
+    <span class="badge bg-success">Pagado</span>
+{% else %}
+    <span class="badge bg-warning text-dark">Pendiente</span>
+{% endif %}
+</td>
+
+<!-- FECHA -->
+<td class="text-muted">
+    {{ p.fecha }}
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}
